@@ -391,6 +391,25 @@ h1:focus{outline:none}
 @media(max-width:1080px){.nav.nav{align-items:flex-start;text-align:left;margin:0}.nav>*{align-self:flex-start}.nav a{text-align:left}}
 
 </style>
+<script>
+  document.addEventListener('contextmenu', (event) => {
+    event.preventDefault();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const key = event.key.toLowerCase();
+    const viewSource = key === 'u' && event.ctrlKey &&
+      !event.altKey && !event.shiftKey && !event.metaKey;
+    const devToolsKey = ['i', 'j', 'c'].includes(key) ||
+      (event.altKey && ['KeyI', 'KeyJ', 'KeyC'].includes(event.code));
+    const devToolsShortcut = (event.ctrlKey && event.shiftKey && !event.altKey && !event.metaKey) ||
+      (event.metaKey && event.altKey && !event.ctrlKey && !event.shiftKey);
+
+    if (key === 'f12' || viewSource || (devToolsKey && devToolsShortcut)) {
+      event.preventDefault();
+    }
+  });
+</script>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
